@@ -1,0 +1,28 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # نادرًا ما بنحتاج نعطلهم، لكن لو عايز تطفي واحد منهم مؤقتًا
+    # prefer_const_constructors: ignore   # مثال للتعطيل
+
+linter:
+  rules:
+    # ──────────────────────────────────────────────────────────────
+    #               قواعد الـ const المفيدة جدًا
+    # ──────────────────────────────────────────────────────────────
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_literals_to_empty_constructor_args: true
+    prefer_const_declarations: true
+
+    # اختياري - بيخلّي الـ const أكثر صرامة شوية
+    unnecessary_const: true
+
+    # ──────────────────────────────────────────────────────────────
+    # باقي القواعد اللي ممكن تكون عايزها (حسب ذوقك)
+    # ──────────────────────────────────────────────────────────────
+    prefer_single_quotes: true
+    unnecessary_new: true
+    avoid_print: false               # لو بتحب تستخدم print في الـ dev
+    avoid_bool_literals_in_conditional_expressions: true
+    use_key_in_widget_constructors: true
