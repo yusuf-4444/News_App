@@ -1,7 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_app/core/utils/theme/app_colors.dart';
+import 'package:news_app/features/favorites/favorite_cubit.dart/favorite_cubit.dart';
 import 'package:news_app/features/home/models/top_headlines_response_model.dart';
 
 class RecommendationsListViewItem extends StatelessWidget {
@@ -31,27 +33,112 @@ class RecommendationsListViewItem extends StatelessWidget {
                   height: 160.h,
                   width: 140.w,
                   fit: BoxFit.cover,
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
                 ),
               ),
               PositionedDirectional(
                 top: 10,
                 end: 5,
-                child: InkWell(
-                  onTap: () => {},
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white,
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.all(4.0),
-                      child: Icon(
-                        Icons.favorite_outline,
-                        color: AppColors.primaryColor,
-                        size: 20,
+                child: BlocBuilder<FavoriteCubit, FavoriteState>(
+                  bloc: BlocProvider.of<FavoriteCubit>(context),
+                  buildWhen: (previous, current) =>
+                      current is FavoriteSuccess ||
+                      current is FavoriteLoading ||
+                      current is FavoriteError,
+                  builder: (context, state) {
+                    if (state is FavoriteLoading) {
+                      return const CircularProgressIndicator.adaptive();
+                    } else if (state is FavoriteError) {
+                      return InkWell(
+                        onTap: () => {
+                          BlocProvider.of<FavoriteCubit>(
+                            context,
+                          ).toggleFavorite(articles[index]),
+                        },
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white,
+                          ),
+                          child: const Padding(
+                            padding: EdgeInsets.all(4.0),
+                            child: Icon(
+                              Icons.favorite_outline,
+                              color: AppColors.primaryColor,
+                              size: 20,
+                            ),
+                          ),
+                        ),
+                      );
+                    } else if (state is FavoriteSuccess) {
+                      if (state.articles.contains(articles[index])) {
+                        return InkWell(
+                          onTap: () => {
+                            BlocProvider.of<FavoriteCubit>(
+                              context,
+                            ).toggleFavorite(articles[index]),
+                          },
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                            ),
+                            child: const Padding(
+                              padding: EdgeInsets.all(4.0),
+                              child: Icon(
+                                Icons.favorite,
+                                color: AppColors.red,
+                                size: 20,
+                              ),
+                            ),
+                          ),
+                        );
+                      } else {
+                        return InkWell(
+                          onTap: () => {
+                            BlocProvider.of<FavoriteCubit>(
+                              context,
+                            ).toggleFavorite(articles[index]),
+                          },
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                            ),
+                            child: const Padding(
+                              padding: EdgeInsets.all(4.0),
+                              child: Icon(
+                                Icons.favorite_outline,
+                                color: AppColors.primaryColor,
+                                size: 20,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+                    }
+                    return InkWell(
+                      onTap: () => {
+                        BlocProvider.of<FavoriteCubit>(
+                          context,
+                        ).toggleFavorite(articles[index]),
+                      },
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white,
+                        ),
+                        child: const Padding(
+                          padding: EdgeInsets.all(4.0),
+                          child: Icon(
+                            Icons.favorite_outline,
+                            color: AppColors.primaryColor,
+                            size: 20,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 ),
               ),
             ],

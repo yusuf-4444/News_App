@@ -3,7 +3,7 @@ class EveryThingBodyModel {
     required this.q,
     this.page = 1,
     this.pageSize = 15,
-    this.searchIn = "title",
+    this.searchIn = 'title',
   });
 
   factory EveryThingBodyModel.fromMap(Map<String, dynamic> map) {

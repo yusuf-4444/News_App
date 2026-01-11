@@ -1,5 +1,9 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
+import 'package:hive/hive.dart';
+
+part 'top_headlines_response_model.g.dart';
+
 class TopHeadlinesResponseModel {
   final String? status;
   final int? totalResults;
@@ -30,14 +34,30 @@ class TopHeadlinesResponseModel {
   }
 }
 
+@HiveType(typeId: 0)
 class Articles {
+  @HiveField(0)
   final Source? source;
+
+  @HiveField(1)
   final String? author;
+
+  @HiveField(2)
   final String? title;
+
+  @HiveField(3)
   final String? description;
+
+  @HiveField(4)
   final String? url;
+
+  @HiveField(5)
   final String? urlToImage;
+
+  @HiveField(6)
   final String? publishedAt;
+
+  @HiveField(7)
   final String? content;
 
   Articles({
@@ -86,8 +106,12 @@ class Articles {
   }
 }
 
+@HiveType(typeId: 1)
 class Source {
+  @HiveField(0)
   final String? id;
+
+  @HiveField(1)
   final String? name;
 
   Source({this.id, this.name});
